@@ -1,10 +1,10 @@
-import { DUMMY_NEWS } from "@/dummy-news";
+import { getNewsItem } from "@/libs/news";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-export default function NewsDetailPage({ params }) {
+export default async function NewsDetailPage({ params }) {
   const newsSlug = params.slug;
-  const newsDetail = DUMMY_NEWS.find((news) => news.slug === newsSlug);
+  const newsDetail = await getNewsItem(newsSlug);
   if (!newsDetail) {
     notFound();
   }

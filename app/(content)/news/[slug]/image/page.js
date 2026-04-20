@@ -1,10 +1,10 @@
-import { DUMMY_NEWS } from "@/dummy-news";
+import { getNewsItem } from "@/libs/news";
 import { notFound } from "next/navigation";
 import React from "react";
 
-export default function NewsDetailsImage({ params }) {
+export default async function NewsDetailsImage({ params }) {
   const newsSlug = params.slug;
-  const newsDetail = DUMMY_NEWS.find((news) => news.slug === newsSlug);
+  const newsDetail = await getNewsItem(newsSlug);
 
   if (!newsDetail) {
     notFound();
